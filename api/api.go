@@ -274,6 +274,9 @@ func CreateEmployeeData(c *gin.Context) {
 		errorResponse(c, "Cannot write data to the system, request failure")
 		return
 	}
+	if redisEnabled {
+		client.CreateRedisClient().Del(ctx, "employee")
+	}
 	data := model.CustomMessage{
 		Message: "Successfully created the data for the user",
 	}
